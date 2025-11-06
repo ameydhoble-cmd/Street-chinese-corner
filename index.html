@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Street Spice – Bandra (East), Mumbai</title>
+<style>
+:root{
+  --accent:#ff3c00;
+  --accent2:#ff7b00;
+  --bg-dark:#0a0a0a;
+  --card:#ffffff;
+  --muted:#888;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  color:#eee;
+  background: radial-gradient(circle at top left,#050405 0%, #2b0000 45%, #040405 100%);
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+  line-height:1.4;
+}
+
+/* header & nav */
+header, footer{
+  background: linear-gradient(90deg,var(--accent),var(--accent2));
+  color:#fff; text-align:center; padding:22px 16px;
+  box-shadow: 0 0 30px rgba(255,100,0,0.35);
+}
+header h1{font-size:2.2rem; margin-bottom:6px;}
+nav{display:flex;justify-content:center;gap:12px;padding:10px;background:rgba(0,0,0,.25)}
+nav a{color:#fff;text-decoration:none;font-weight:700;padding:8px 12px;border-radius:8px}
+nav a:hover{background:rgba(255,255,255,0.06)}
+
+/* layout */
+.wrap{max-width:1100px;margin:28px auto;padding:0 16px}
+h2{color:var(--accent2);border-bottom:2px solid var(--accent);padding-bottom:8px;margin-bottom:10px}
+section p, section ul{color:#ddd}
+ul li{margin:6px 0}
+
+/* menu table (white card for readability) */
+.menu-card{
+  background:var(--card); color:#222; border-radius:10px; padding:14px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+  margin-top:12px;
+}
+.menu-table{width:100%;border-collapse:collapse}
+.menu-table th, .menu-table td{padding:12px;vertical-align:middle;border-bottom:1px solid #eee}
+.menu-table th{background:#ffe9d8;font-weight:700}
+.menu-thumb{width:80px;height:60px;object-fit:cover;border-radius:8px;border:1px solid #eee}
+
+/* buy button */
+.buy-btn{
+  background:var(--accent); color:#fff; border:none; padding:8px 12px;
+  border-radius:8px; font-weight:800; cursor:pointer;
+}
+.buy-btn:active{transform:translateY(1px)}
+
+/* cart floating button */
+.cart-fab{
+  position:fixed; right:20px; bottom:20px; width:64px; height:64px;
+  border-radius:999px; background:var(--accent2); color:#fff; border:none;
+  box-shadow: 0 12px 30px rgba(255,80,0,0.35); font-weight:900; font-size:18px; z-index:1200; cursor:pointer;
+}
+.cart-fab .badge{
+  position:absolute; top:6px; right:6px; background:#fff; color:var(--accent);
+  min-width:20px; height:20px; border-radius:50%; display:flex;align-items:center;justify-content:center; font-weight:800;
+}
+
+/* modal cart */
+.modal-backdrop{position:fixed; inset:0; display:flex; align-items:center; justify-content:center;
+  background:rgba(0,0,0,0.75); visibility:hidden; opacity:0; transition:opacity .18s, visibility .18s; z-index:1400}
+.modal-backdrop.open{visibility:visible; opacity:1}
+.cart-modal{background:#fff;color:#222;width:95%; max-width:760px;border-radius:12px;padding:18px;max-height:90vh;overflow:auto}
+.cart-item{display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px dashed #ddd}
+.cart-item img{width:70px;height:70px;object-fit:cover;border-radius:8px}
+.qty-controls{display:flex;align-items:center;gap:6px}
+.qty-controls button{padding:6px 10px;border-radius:6px;border:1px solid #ccc;background:#fafafa;cursor:pointer}
+.cart-summary{margin-top:12px;padding-top:12px;border-top:1px solid #eee}
+.row{display:flex;justify-content:space-between;align-items:center;margin:6px 0}
+.btn{padding:10px 14px;border-radius:8px;border:none;cursor:pointer;font-weight:800}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-secondary{background:#eee;color:#222}
+
+/* payment status banner */
+.status-banner{position:fixed;left:20px;top:20px;background:#e8fff0;color:#0b4f2d;padding:12px 14px;border-left:6px solid #2ecc71;border-radius:6px;box-shadow:0 10px 20px rgba(0,0,0,0.25);display:none;z-index:1500}
+
+/* responsive tweaks */
+@media (max-width:720px){
+  .menu-thumb{width:64px;height:48px}
+  header h1{font-size:1.6rem}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Street Spice</h1>
+  <div>🔥 Affordable Indo-Chinese Delights — Hot, Fast & Tasty 🔥</div>
+</header>
+
+<nav>
+  <a href="#menu">Menu</a>
+  <a href="#about">About</a>
+  <a href="#contact">Contact</a>
+  <a href="#specials">Offers</a>
+</nav>
+
+<div class="wrap">
+
+  <section id="home">
+    <h2>Welcome to Street Spice!</h2>
+    <p><strong>Bandra (East)’s favourite street-side Indo-Chinese corner.</strong> Pocket-friendly, spicy, and served hot — veg & non-veg options for every craving.</p>
+  </section>
+
+  <section id="menu">
+    <h2>Full Menu</h2>
+
+    <div class="menu-card">
+      <table class="menu-table" aria-label="Street Spice Full Menu">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Dish</th>
+            <th>Description</th>
+            <th>Price (₹)</th>
+            <th>Order</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- 1 -->
+          <tr>
+            <td>1</td>
+            <td>
+              <div style="display:flex;gap:10px;align-items:center">
+                <img class="menu-thumb" src="https://source.unsplash.com/featured/?veg-fried-rice" alt="Veg Fried Rice">
+                <div><strong>Veg Fried Rice</strong><div style="color:#666;font-size:13px">Mixed veggies tossed with fragrant rice</div></div>
+              </div>
+            </td>
+            <td>Classic, pocket-friendly</td>
+            <td>₹80</td>
+            <td><button class="buy-btn" data-id="1">Add to cart</button></td>
+          </tr>
+
+          <!-- 2 -->
+          <tr>
+            <td>2</td>
+            <td>
+              <div style="display:flex;gap:10px;align-items:center">
+                <img class="menu-thumb" src="https://source.unsplash.com/featured/?schezwan-fried-rice" alt="Schezwan Fried Rice">
+                <div><strong>Schezwan Fried Rice</strong><div style="color:#666;font-size:13px">Spicy & tangy with Schezwan punch</div></div>
+              </div>
+            </td>
+            <td>Spicy street-style</td>
+            <td>₹90</td>
+            <td><button class="buy-btn" data-id="2">Add to cart</button></td>
+          </tr>
+
+          <!-- 3 -->
+          <tr>
+            <td>3</td>
+            <td>
+              <div style="display:flex;gap:10px;align-items:center">
+                <img class="menu-thumb" src="https://source.unsplash.com/featured/?chicken-fried-rice" alt="Chicken Fried Rice">
+                <div><strong>Chicken Fried Rice</strong><div style="color:#666;font-size:13px">Aromatic rice with tender chicken bits</div></div>
+              </div>
+            </td>
+            <td>Hearty & popular</td>
+            <td>₹110</td>
+            <td><button class="buy-btn" data-id="3">Add to cart</button></td>
+          </tr>
+
+          <!-- 4 -->
+          <tr>
+            <td>4</td>
+            <td>
+              <div style="display:flex;gap:10px;align-items:center">
+                <img class="menu-thumb" src="https://source.unsplash.com/featured/?veg-hakka-noodles" alt="Veg Hakka Noodles">
+                <div><strong>Veg Hakka Noodles</strong><div style="color:#666;font-size:13px">Stir-fried noodles with fresh veggies</div></div>
+              </div>
+            </td>
+            <td>Light & tasty</td>
+            <td>₹90</td>
+            <td><button class="buy-btn" data-id="4">Add to cart</button></td>
+          </tr>
+
+          <!-- 5 -->
+          <tr>
+            <td>5</td>
+            <td>
+              <div style="display:flex;gap:10px;align-items:center">
+                <img class="menu-thumb" src="https://source.unsplash.com/featured/?chicken-noodles" alt="Chicken Hakka Noodles">
+                <div><strong>Chicken Hakka Noodles</strong><div style="color:#666;font-size:13px">Noodles tossed with juicy chicken</div></div>
+              </div>
+            </td>
+            <td>Comfort food</td>
+            <td>₹120</td>
+            <td><button class="buy-btn" data-id="5">Add to cart</button></td>
+          </tr>
+
+          <!-- 6 -->
+          <tr>
+            <td>6</td>
+            <td>
+              <div style="display:flex;gap:10px;align-items:center">
+                <img class="menu-thumb" src="https://source.unsplash.com/featured/?paneer-chilli" alt="Paneer Chilli">
+                <div><strong>Paneer Chilli (Dry)</strong><div style="color:#666;font-size:13px">Crispy paneer tossed in spicy sauce</div></div>
+              </div>
+            </td>
+            <td>Perfect for veg lovers</td>
+            <td>₹130</td>
+            <td><button class="buy-btn" data-id="6">Add to cart</button></td>
+          </tr>
+
+          <!-- 7 -->
+          <tr>
+            <td>7</td>
+            <td>
+              <div style="display:flex;gap:10px;align-items:center">
+                <img class="menu-thumb" src="https://source.unsplash.com/featured/?chicken-chilli" alt="Chicken Chilli">
+                <div><strong>Chicken Chilli (Dry)</strong><div style="color:#666;font-size:13px">Spicy boneless chicken bites</div></div>
+              </div>
+            </td>
+            <td>Hot & chewy</td>
+            <td>₹140</td>
+            <td><button class="buy-btn" data-id="7">Add to cart</button></td>
+          </tr>
+
+          <!-- 8 -->
+          <tr>
+            <td>8</td>
+            <td>
+              <div style="display:flex;gap:10px;align-items:center">
+                <img class="menu-thumb" src="https://source.unsplash.com/featured/?veg-manchurian" alt="Veg Manchurian">
+                <div><strong>Veg Manchurian (Gravy)</strong><div style="color:#666;font-size:13px">Veg balls in tangy Chinese gravy</div></div>
+              </div>
+            </td>
+            <td>Great with rice</td>
+            <td>₹100</td>
+            <td><button class="buy-btn" data-id="8">Add to cart</button></td>
+          </tr>
+
+          <!-- 9 -->
+          <tr>
+            <td>9</td>
+            <td>
+              <div style="display:flex;gap:10px;align-items:center">
+                <img class="menu-thumb" src="https://source.unsplash.com/featured/?chicken-manchurian" alt="Chicken Manchurian">
+                <div><strong>Chicken Manchurian (Gravy)</strong><div style="color:#666;font-size:13px">Soft chicken balls simmered in gravy</div></div>
+              </div>
+            </td>
+            <td>Popular combo item</td>
+            <td>₹130</td>
+            <td><button class="buy-btn" data-id="9">Add to cart</button></td>
+          </tr>
+
+          <!-- 10 -->
+          <tr>
+            <td>10</td>
+            <td>
+              <div style="display:flex;gap:10px;align-items:center">
+                <img class="menu-thumb" src="https://source.unsplash.com/featured/?momos" alt="Momos">
+                <div><strong>Momos (6 pcs)</strong><div style="color:#666;font-size:13px">Steamed or fried with Schezwan dip</div></div>
+              </div>
+            </td>
+            <td>Snack favourite</td>
+            <td>₹80</td>
+            <td><button class="buy-btn" data-id="10">Add to cart</button></td>
+          </tr>
+
+          <!-- 11 -->
+          <tr>
+            <td>11</td>
+            <td>
+              <div style="display:flex;gap:10px;align-items:center">
+                <img class="menu-thumb" src="https://source.unsplash.com/featured/?egg-fried-rice" alt="Egg Fried Rice">
+                <div><strong>Egg Fried Rice</strong><div style="color:#666;font-size:13px">Egg & veggies tossed in soy</div></div>
+              </div>
+            </td>
+            <td>Quick & filling</td>
+            <td>₹95</td>
+            <td><button class="buy-btn" data-id="11">Add to cart</button></td>
+          </tr>
+
+          <!-- 12 -->
+          <tr>
+            <td>12</td>
+            <td>
+              <div style="display:flex;gap:10px;align-items:center">
+                <img class="menu-thumb" src="https://source.unsplash.com/featured/?garlic-chicken" alt="Garlic Chicken">
+                <div><strong>Garlic Chicken</strong><div style="color:#666;font-size:13px">Sizzling garlic-flavoured chicken</div></div>
+              </div>
+            </td>
+            <td>Aromatic & tasty</td>
+            <td>₹150</td>
+            <td><button class="buy-btn" data-id="12">Add to cart</button></td>
+          </tr>
+
+          <!-- 13 -->
+          <tr>
+            <td>13</td>
+            <td>
+              <div style="display:flex;gap:10px;align-items:center">
+                <img class="menu-thumb" src="https://source.unsplash.com/featured/?paneer-schezwan" alt="Paneer Schezwan">
+                <div><strong>Paneer Schezwan</strong><div style="color:#666;font-size:13px">Paneer tossed in bold Schezwan sauce</div></div>
+              </div>
+            </td>
+            <td>Fiery veg delight</td>
+            <td>₹140</td>
+            <td><button class="buy-btn" data-id="13">Add to cart</button></td>
+          </tr>
+
+          <!-- 14 -->
+          <tr>
+            <td>14</td>
+            <td>
+              <div style="display:flex;gap:10px;align-items:center">
+                <img class="menu-thumb" src="https://source.unsplash.com/featured/?veg-chowmein" alt="Veg Chowmein">
+                <div><strong>Veg Chowmein</strong><div style="color:#666;font-size:13px">Soft noodles with crisp veg</div></div>
+              </div>
+            </td>
+            <td>Street classic</td>
+            <td>₹85</td>
+            <td><button class="buy-btn" data-id="14">Add to cart</button></td>
+          </tr>
+
+          <!-- 15 -->
+          <tr>
+            <td>15</td>
+            <td>
+              <div style="display:flex;gap:10px;align-items:center">
+                <img class="menu-thumb" src="https://source.unsplash.com/featured/?chilli-garlic-noodles" alt="Chilli Garlic Noodles">
+                <div><strong>Chilli Garlic Noodles</strong><div style="color:#666;font-size:13px">Spicy garlic-fried noodles</div></div>
+              </div>
+            </td>
+            <td>Bold & fragrant</td>
+            <td>₹110</td>
+            <td><button class="buy-btn" data-id="15">Add to cart</button></td>
+          </tr>
+
+          <!-- 16 -->
+          <tr>
+            <td>16</td>
+            <td>
+              <div style="display:flex;gap:10px;align-items:center">
+                <img class="menu-thumb" src="https://source.unsplash.com/featured/?shrimp-fried-rice" alt="Prawn Fried Rice">
+                <div><strong>Prawn Fried Rice</strong><div style="color:#666;font-size:13px">Succulent prawns with fried rice</div></div>
+              </div>
+            </td>
+            <td>Seafood favourite</td>
+            <td>₹160</td>
+            <td><button class="buy-btn" data-id="16">Add to cart</button></td>
+          </tr>
+
+          <!-- 17 -->
+          <tr>
+            <td>17</td>
+            <td>
+              <div style="display:flex;gap:10px;align-items:center">
+                <img class="menu-thumb" src="https://source.unsplash.com/featured/?veg-spring-rolls" alt="Spring Rolls">
+                <div><strong>Spring Rolls (4)</strong><div style="color:#666;font-size:13px">Crispy rolls with veg filling</div></div>
+              </div>
+            </td>
+            <td>Great starter</td>
+            <td>₹70</td>
+            <td><button class="buy-btn" data-id="17">Add to cart</button></td>
+          </tr>
+
+          <!-- 18 -->
+          <tr>
+            <td>18</td>
+            <td>
+              <div style="display:flex;gap:10px;align-items:center">
+                <img class="menu-thumb" src="https://source.unsplash.com/featured/?chicken-soup" alt="Hot & Sour Soup">
+                <div><strong>Hot & Sour Soup (Bowl)</strong><div style="color:#666;font-size:13px">Classic tangy soup</div></div>
+              </div>
+            </td>
+            <td>Comforting bowl</td>
+            <td>₹75</td>
+            <td><button class="buy-btn" data-id="18">Add to cart</button></td>
+          </tr>
+
+          <!-- 19 -->
+          <tr>
+            <td>19</td>
+            <td>
+              <div style="display:flex;gap:10px;align-items:center">
+                <img class="menu-thumb" src="https://source.unsplash.com/featured/?egg-noodles" alt="Egg Noodles">
+                <div><strong>Egg Noodles</strong><div style="color:#666;font-size:13px">Soft eggy noodles with veggies</div></div>
+              </div>
+            </td>
+            <td>Simple & filling</td>
+            <td>₹85</td>
+            <td><button class="buy-btn" data-id="19">Add to cart</button></td>
+          </tr>
+
+          <!-- 20 -->
+          <tr>
+            <td>20</td>
+            <td>
+              <div style="display:flex;gap:10px;align-items:center">
+                <img class="menu-thumb" src="https://source.unsplash.com/featured/?fried-rice-box" alt="Wok Box">
+                <div><strong>Wok Box (Small)</strong><div style="color:#666;font-size:13px">Choose rice/noodles + one gravy (veg/chicken)</div></div>
+              </div>
+            </td>
+            <td>Customizable combo box</td>
+            <td>₹150</td>
+            <td><button class="buy-btn" data-id="20">Add to cart</button></td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+
+  </section>
+
+  <section id="about">
+    <h2>Why Street Spice?</h2>
+    <ul>
+      <li>✅ Mix of veg, egg & non-veg options</li>
+      <li>✅ Freshly cooked, served hot</li>
+      <li>✅ Pocket-friendly prices for everyone</li>
+      <li>✅ Quick takeaways & delivery partners welcome</li>
+    </ul>
+  </section>
+
+  <section id="contact">
+    <h2>Contact & Location</h2>
+    <p><strong>📍 Address:</strong> Street Spice, Bandra (East), Mumbai</p>
+    <p><strong>📞 Phone / WhatsApp:</strong> +91-XXXXXXXXXX</p>
+    <p><strong>🕒 Hours:</strong> 10:00 AM – 11:00 PM daily</p>
+    <iframe src="https://www.google.com/maps?q=Bandra+East,+Mumbai&output=embed" width="100%" height="260" style="border:0;margin-top:10px"></iframe>
+  </section>
+
+  <section id="specials">
+    <h2>Special Offers</h2>
+    <p style="color:#ddd" class="small">Student discounts on weekdays. Follow our WhatsApp for flash deals and combo offers.</p>
+  </section>
+
+</div>
+
+<footer>© Street Spice — Bandra (East) | Made with ❤️ for Street-Style Flavours</footer>
+
+<!-- status banner -->
+<div id="statusBanner" class="status-banner" role="status" aria-live="polite"></div>
+
+<!-- cart FAB -->
+<button id="openCartBtn" class="cart-fab" title="Open cart">🧺<span id="cartCount" class="badge">0</span></button>
+
+<!-- cart modal -->
+<div id="cartModalBackdrop" class="modal-backdrop" aria-hidden="true">
+  <div class="cart-modal" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h3 id="cartTitle">Your Cart</h3>
+      <div>
+        <button id="closeCartBtn" class="btn btn-secondary" style="margin-right:8px">Close</button>
+      </div>
+    </div>
+
+    <div id="cartItemsWrap" style="margin-top:12px">
+      <p id="emptyCartText" class="small" style="color:#666">Your cart is empty — add something spicy! 🌶️</p>
+    </div>
+
+    <div id="cartSummary" class="cart-summary" style="display:none">
+      <div class="row"><div class="small">Items total</div><div id="itemsTotal" class="price">₹0</div></div>
+      <div class="row"><div class="small">Packing & service (est.)</div><div id="fees" class="price">₹10</div></div>
+      <div class="row"><div class="small">GST (5%)</div><div id="tax" class="price">₹0</div></div>
+      <div class="row" style="margin-top:8px;font-weight:800"><div>Total</div><div id="grandTotal" class="price">₹0</div></div>
+
+      <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+        <button id="payRazorBtn" class="btn btn-primary">Pay with Razorpay</button>
+        <button id="payCODBtn" class="btn btn-secondary">Cash / Pay on Delivery</button>
+        <button id="clearCartBtn" class="btn" style="background:#ffd9c0">Clear cart</button>
+      </div>
+
+      <p class="small" style="margin-top:10px;color:#666">Supports cards, UPI, wallets via Razorpay. For production payments: create orders server-side using Razorpay Orders API and verify payment signature on server.</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- Razorpay checkout library -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+/* ---------------------------
+   Static MENU data (match table above)
+   Keep in sync with the HTML table rows (ids 1..20)
+   --------------------------- */
+const MENU = [
+  {id:1,name:'Veg Fried Rice', price:80, img:'https://source.unsplash.com/featured/?veg-fried-rice'},
+  {id:2,name:'Schezwan Fried Rice', price:90, img:'https://source.unsplash.com/featured/?schezwan-fried-rice'},
+  {id:3,name:'Chicken Fried Rice', price:110, img:'https://source.unsplash.com/featured/?chicken-fried-rice'},
+  {id:4,name:'Veg Hakka Noodles', price:90, img:'https://source.unsplash.com/featured/?veg-hakka-noodles'},
+  {id:5,name:'Chicken Hakka Noodles', price:120, img:'https://source.unsplash.com/featured/?chicken-noodles'},
+  {id:6,name:'Paneer Chilli (Dry)', price:130, img:'https://source.unsplash.com/featured/?paneer-chilli'},
+  {id:7,name:'Chicken Chilli (Dry)', price:140, img:'https://source.unsplash.com/featured/?chicken-chilli'},
+  {id:8,name:'Veg Manchurian (Gravy)', price:100, img:'https://source.unsplash.com/featured/?veg-manchurian'},
+  {id:9,name:'Chicken Manchurian (Gravy)', price:130, img:'https://source.unsplash.com/featured/?chicken-manchurian'},
+  {id:10,name:'Momos (6 pcs)', price:80, img:'https://source.unsplash.com/featured/?momos'},
+  {id:11,name:'Egg Fried Rice', price:95, img:'https://source.unsplash.com/featured/?egg-fried-rice'},
+  {id:12,name:'Garlic Chicken', price:150, img:'https://source.unsplash.com/featured/?garlic-chicken'},
+  {id:13,name:'Paneer Schezwan', price:140, img:'https://source.unsplash.com/featured/?paneer-schezwan'},
+  {id:14,name:'Veg Chowmein', price:85, img:'https://source.unsplash.com/featured/?veg-chowmein'},
+  {id:15,name:'Chilli Garlic Noodles', price:110, img:'https://source.unsplash.com/featured/?chilli-garlic-noodles'},
+  {id:16,name:'Prawn Fried Rice', price:160, img:'https://source.unsplash.com/featured/?prawn-fried-rice'},
+  {id:17,name:'Spring Rolls (4)', price:70, img:'https://source.unsplash.com/featured/?spring-rolls'},
+  {id:18,name:'Hot & Sour Soup (Bowl)', price:75, img:'https://source.unsplash.com/featured/?hot-and-sour-soup'},
+  {id:19,name:'Egg Noodles', price:85, img:'https://source.unsplash.com/featured/?egg-noodles'},
+  {id:20,name:'Wok Box (Small)', price:150, img:'https://source.unsplash.com/featured/?fried-rice-box'}
+];
+
+/* ---------------------------
+   Cart storage & helpers
+   --------------------------- */
+const CART_KEY = 'streetspice_fullmenu_cart_v1';
+
+function loadCart(){
+  try{ return JSON.parse(localStorage.getItem(CART_KEY)) || []; }
+  catch(e){ return []; }
+}
+function saveCart(cart){
+  localStorage.setItem(CART_KEY, JSON.stringify(cart));
+  renderCart();
+}
+
+/* Add item by id */
+function addToCart(id, qty = 1){
+  const cart = loadCart();
+  const found = cart.find(i => i.id === id);
+  if(found){ found.qty += qty; }
+  else {
+    const m = MENU.find(x => x.id === id);
+    if(!m) return;
+    cart.push({ id: m.id, name: m.name, price: m.price, qty: qty, img: m.img });
+  }
+  saveCart(cart);
+  showStatus('Added to cart: ' + (MENU.find(x=>x.id===id)?.name || id), 1400);
+}
+
+/* set qty or remove */
+function setQty(id, qty){
+  let cart = loadCart();
+  const f = cart.find(i => i.id === id);
+  if(!f) return;
+  f.qty = Math.max(0, Math.floor(qty));
+  if(f.qty === 0) cart = cart.filter(i => i.id !== id);
+  saveCart(cart);
+}
+function removeFromCart(id){
+  const cart = loadCart().filter(i => i.id !== id);
+  saveCart(cart);
+}
+function clearCart(){
+  localStorage.removeItem(CART_KEY);
+  renderCart();
+}
+
+function cartTotals(){
+  const cart = loadCart();
+  let itemsTotal = 0;
+  cart.forEach(i => itemsTotal += i.price * i.qty);
+  const fees = cart.length ? 10 : 0; // packing/service estimate
+  const tax = Math.round(itemsTotal * 0.05); // GST 5%
+  const grand = itemsTotal + fees + tax;
+  const count = cart.reduce((s,i) => s + i.qty, 0);
+  return { itemsTotal, fees, tax, grand, count };
+}
+
+/* ---------------------------
+   UI Rendering
+   --------------------------- */
+const cartCountEl = document.getElementById('cartCount');
+const openCartBtn = document.getElementById('openCartBtn');
+const cartBackdrop = document.getElementById('cartModalBackdrop');
+const closeCartBtn = document.getElementById('closeCartBtn');
+const cartItemsWrap = document.getElementById('cartItemsWrap');
+const cartSummary = document.getElementById('cartSummary');
+const emptyCartText = document.getElementById('emptyCartText');
+const itemsTotalEl = document.getElementById('itemsTotal');
+const feesEl = document.getElementById('fees');
+const taxEl = document.getElementById('tax');
+const grandTotalEl = document.getElementById('grandTotal');
+const payRazorBtn = document.getElementById('payRazorBtn');
+const payCODBtn = document.getElementById('payCODBtn');
+const clearCartBtn = document.getElementById('clearCartBtn');
+const statusBanner = document.getElementById('statusBanner');
+
+/* attach add-to-cart buttons (table is static so we bind by data-id) */
+document.querySelectorAll('.buy-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const id = parseInt(btn.getAttribute('data-id'), 10);
+    addToCart(id, 1);
+    animateButton(btn);
+  });
+});
+
+function animateButton(btn){
+  const original = btn.innerHTML;
+  btn.innerHTML = 'Added ✓';
+  setTimeout(()=> btn.innerHTML = original, 900);
+}
+
+/* render cart */
+function renderCart(){
+  const cart = loadCart();
+  cartItemsWrap.innerHTML = '';
+  if(cart.length === 0){
+    emptyCartText.style.display = 'block';
+    cartSummary.style.display = 'none';
+    cartItemsWrap.appendChild(emptyCartText);
+  } else {
+    emptyCartText.style.display = 'none';
+    cartSummary.style.display = 'block';
+    cart.forEach(item => {
+      const div = document.createElement('div');
+      div.className = 'cart-item';
+      div.innerHTML = `
+        <img src="${item.img}" alt="${item.name}" />
+        <div style="flex:1">
+          <div style="font-weight:800">${item.name}</div>
+          <div style="color:#666;font-size:13px">₹${item.price} each</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="qty-controls">
+            <button data-op="dec" data-id="${item.id}">−</button>
+            <span style="min-width:30px;text-align:center;font-weight:800">${item.qty}</span>
+            <button data-op="inc" data-id="${item.id}">+</button>
+          </div>
+          <div style="width:12px"></div>
+          <div style="text-align:right">
+            <div class="price">₹${item.price * item.qty}</div>
+            <div><button class="small remove-btn" data-id="${item.id}" style="background:none;border:none;color:#c00;cursor:pointer">Remove</button></div>
+          </div>
+        </div>
+      `;
+      cartItemsWrap.appendChild(div);
+    });
+
+    // qty handlers
+    cartItemsWrap.querySelectorAll('[data-op]').forEach(b => {
+      b.addEventListener('click', () => {
+        const id = parseInt(b.getAttribute('data-id'), 10);
+        const op = b.getAttribute('data-op');
+        const c = loadCart();
+        const f = c.find(x => x.id === id);
+        if(!f) return;
+        if(op === 'inc') setQty(id, f.qty + 1);
+        else setQty(id, f.qty - 1);
+      });
+    });
+    // remove handlers
+    cartItemsWrap.querySelectorAll('.remove-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        const id = parseInt(b.getAttribute('data-id'), 10);
+        removeFromCart(id);
+      });
+    });
+  }
+
+  const totals = cartTotals();
+  itemsTotalEl.textContent = '₹' + totals.itemsTotal;
+  feesEl.textContent = '₹' + totals.fees;
+  taxEl.textContent = '₹' + totals.tax;
+  grandTotalEl.textContent = '₹' + totals.grand;
+  cartCountEl.textContent = totals.count;
+}
+
+/* open/close modal */
+openCartBtn.addEventListener('click', () => { cartBackdrop.classList.add('open'); renderCart(); });
+closeCartBtn.addEventListener('click', () => cartBackdrop.classList.remove('open'));
+cartBackdrop.addEventListener('click', (e) => { if(e.target === cartBackdrop) cartBackdrop.classList.remove('open'); });
+
+/* clear cart */
+clearCartBtn.addEventListener('click', () => { if(confirm('Clear your cart?')) clearCart(); });
+
+/* status banner */
+let statusTimer;
+function showStatus(text, timeout = 3500){
+  clearTimeout(statusTimer);
+  statusBanner.textContent = text;
+  statusBanner.style.display = 'block';
+  statusTimer = setTimeout(()=> statusBanner.style.display = 'none', timeout);
+}
+
+/* COD checkout */
+payCODBtn.addEventListener('click', () => {
+  const totals = cartTotals();
+  if(totals.count === 0){ alert('Cart is empty'); return; }
+  const orderId = 'SS-COD-' + Date.now();
+  // In production: POST order to server to persist & notify kitchen/delivery
+  showStatus('Order placed (COD) — Order ID: ' + orderId, 6000);
+  clearCart();
+  cartBackdrop.classList.remove('open');
+});
+
+
+/* ----------------------------
+   Razorpay Checkout (client-side demo)
+   Replace RAZORPAY_KEY with your key (test or live).
+   For production:
+     1) Create order on server using Razorpay Orders API (server uses your secret key).
+     2) Pass returned order_id here in options as order_id.
+     3) After handler, send payment details to server and verify signature.
+   ---------------------------- */
+const RAZORPAY_KEY = 'RAZORPAY_KEY_ID'; // <-- REPLACE with your Razorpay Key ID
+
+payRazorBtn.addEventListener('click', () => {
+  const totals = cartTotals();
+  if(totals.count === 0){ alert('Cart is empty'); return; }
+
+  const amountPaise = totals.grand * 100; // paise
+
+  if(RAZORPAY_KEY === 'RAZORPAY_KEY_ID'){
+    if(!confirm('Razorpay key is placeholder. Continue in demo mode?')) return;
+  }
+
+  const options = {
+    key: RAZORPAY_KEY,
+    amount: amountPaise.toString(),
+    currency: "INR",
+    name: "Street Spice",
+    description: "Order payment",
+    // order_id: "ORDER_ID_FROM_SERVER", // OPTIONAL: use server-generated order_id
+    handler: function (response){
+      // response.razorpay_payment_id
+      // response.razorpay_order_id (if provided)
+      // response.razorpay_signature (if provided) - verify on server in production
+      const paymentId = response.razorpay_payment_id || 'N/A';
+      const orderId = 'SS-RZP-' + Date.now();
+      showStatus('Payment success — Payment ID: ' + paymentId + ' | Order ID: ' + orderId, 7000);
+      // Persist the order and payment info on your server here
+      clearCart();
+      cartBackdrop.classList.remove('open');
+    },
+    prefill: {
+      name: "",
+      email: "",
+      contact: ""
+    },
+    notes: {
+      city: "Bandra (East)"
+    },
+    theme: {
+      color: "#ff6f00"
+    }
+  };
+
+  const rzp = new Razorpay(options);
+  rzp.open();
+});
+
+/* initial UI */
+renderCart();
+
+/* sync across tabs */
+window.addEventListener('storage', renderCart);
+
+/* Optional: keyboard shortcut to open cart (c) */
+window.addEventListener('keydown', (e) => { if(e.key === 'c' || e.key === 'C') { cartBackdrop.classList.add('open'); renderCart(); } });
+
+</script>
+</body>
+</html>
